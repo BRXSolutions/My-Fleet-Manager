@@ -1,0 +1,23 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
+      - WEBHOOK_URL=${WEBHOOK_URL:-http://localhost:5678/}
+      - GENERIC_TIMEZONE=${TZ:-Pacific/Auckland}
+      # lets the engine Code nodes read secrets from the environment
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # --- engine config (your values live in .env, never in the workflows) ---
+      - ENGINE_TSECRET=${ENGINE_TSECRET}
+      - ENGINE_LOCATION_ID=${ENGINE_LOCATION_ID}
+      - ENGINE_SHARED_PASSCODE=${ENGINE_SHARED_PASSCODE}
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:
